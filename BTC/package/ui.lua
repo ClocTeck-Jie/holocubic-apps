@@ -148,7 +148,7 @@ end
 -- A 股和金银铜沿用红涨绿跌，币圈和美股沿用绿涨红跌。
 local function red_up_market(snap)
   local group = snap and snap.active and snap.active.group
-  return group == "ashare" or group == "metal"
+  return group == "ashare" or group == "metal" or group == "taiwan"
 end
 
 local function market_colors(red_up)
@@ -636,6 +636,7 @@ function Ui.new(backend, i18n)
       .. tostring(snap.settings.ma_period) .. "|"
       .. tostring(snap.settings.currency) .. "|"
       .. tostring(snap.fx_rate) .. "|"
+      .. tostring(snap.fx_twd_rate) .. "|"
       .. tostring(snap.updated_text) .. "|" .. tostring(#(snap.points or {})) .. "|" .. tostring(snap.error)
     if force or snap.chart_dirty or chart_key ~= self.last_chart_key then
       local ok, drawn = xpcall(function() return self:draw_chart(snap) end, chart_error_handler)
